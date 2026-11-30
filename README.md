@@ -14,11 +14,3 @@
 | [python07](python07/) | Tasarım desenleri | Abstract factory, yetenek arayüzleri ve strategy. |
 | [python08](python08/) | Ortam ve bağımlılık yönetimi | venv, pip, Poetry ve ortam değişkenleri. |
 | [python09](python09/) | Pydantic ile veri doğrulama | BaseModel, Field kısıtları ve model_validator. |
-
-## Kaynaklar
-
-| Modül | GitHub repo |
-|---|---|
-| 00, 01, 02, 04 | `pyhton-moduls` |
-| 03 | `Python3` (`pyhton-moduls` içindekinden daha yeni) |
-| 05–09 | `python5`, `Python6`, `Python7`, `Python8`, `Python9` |
