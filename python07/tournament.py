@@ -1,0 +1,66 @@
+from ex0.creature import Creature
+from ex0.creaturefactory import CreatureFactory, FlameFactory, AquaFactory
+from ex1.factory import HealingCreatureFactory, TransformCreatureFactory
+from ex2.strategy import (
+    BattleStrategy,
+    NormalStrategy,
+    AggressiveStrategy,
+    DefensiveStrategy,
+    InvalidStrategyError,
+)
+
+Opponent = tuple[CreatureFactory, BattleStrategy]
+
+
+def battle(opponents: list[Opponent]) -> None:
+    print("*** Tournament ***")
+    print(f"{len(opponents)} opponents involved")
+    print()
+
+    creatures: list[tuple[Creature, BattleStrategy]] = [
+        (factory.create_base(), strategy) for factory, strategy in opponents
+    ]
+
+    for i in range(len(creatures)):
+        for j in range(i + 1, len(creatures)):
+            creature_a, strategy_a = creatures[i]
+            creature_b, strategy_b = creatures[j]
+
+            print("* Battle *")
+            print(creature_a.describe())
+            print(" vs.")
+            print(creature_b.describe())
+            print(" now fight!")
+
+            try:
+                strategy_a.act(creature_a)
+                strategy_b.act(creature_b)
+            except InvalidStrategyError as error:
+                print(f"Battle error, aborting tournament: {error}")
+                print()
+                return
+            print()
+
+
+if __name__ == "__main__":
+    print("Tournament 0 (basic)")
+    print("[ (Flameling+Normal), (Healing+Defensive) ]")
+    battle([
+        (FlameFactory(), NormalStrategy()),
+        (HealingCreatureFactory(), DefensiveStrategy()),
+    ])
+
+    print("Tournament 1 (error)")
+    print("[ (Flameling+Aggressive), (Healing+Defensive) ]")
+    battle([
+        (FlameFactory(), AggressiveStrategy()),
+        (HealingCreatureFactory(), DefensiveStrategy()),
+    ])
+
+    print("Tournament 2 (multiple)")
+    print("[ (Aquabub+Normal), (Healing+Defensive), (Transform+Aggressive) ]")
+    battle([
+        (AquaFactory(), NormalStrategy()),
+        (HealingCreatureFactory(), DefensiveStrategy()),
+        (TransformCreatureFactory(), AggressiveStrategy()),
+    ])
