@@ -53,7 +53,7 @@ def main() -> None:
             print("API key missing")
         
         if config["LOG_LEVEL"]:
-            print(f"LOG LEVEL: {config["LOG_LEVEL"]}")
+            print(f"LOG LEVEL: {config['LOG_LEVEL']}")
         else:
             print("LOG LEVEL: DEBUG")
         if config["ZION_ENDPOINT"]:
@@ -75,7 +75,7 @@ def main() -> None:
             print("API key missing")
         
         if config["LOG_LEVEL"]:
-            print(f"LOG LEVEL: {config["LOG_LEVEL"]}")
+            print(f"LOG LEVEL: {config['LOG_LEVEL']}")
         else:
             print("LOG LEVEL: WARNING")
         if config["ZION_ENDPOINT"]:
